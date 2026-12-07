@@ -1,5 +1,5 @@
 """Experiment 5: Sensitivity Analysis - Target-Adjustment Cap Variation
-(paper Section 6).
+(paper Section 4.9, Table 10, Appendix Table A10).
 
 Reconstructs all 24 baseline portfolios with the daily target-adjustment cap
 relaxed from delta=1/(30*252) to delta=1%, holding every other setting fixed,
@@ -11,7 +11,6 @@ Run: python -m exp.exp5 [--full]
 
 import argparse
 
-import numpy as np
 import pandas as pd
 
 from src.backtest import get_cap_sensitivity_result, load_price_and_returns
@@ -29,7 +28,7 @@ _ASSET_RETURN_CACHE = {}
 
 def _asset_return_panel_for(weights: pd.DataFrame) -> pd.DataFrame:
     """Realized per-asset arithmetic-return panel aligned to decision dates,
-    needed by ``implementation_turnover`` (paper Sections 2, 9); loaded once
+    needed by ``implementation_turnover`` (paper Eqs. 24-25); loaded once
     and cached across portfolios."""
     if "panel" not in _ASSET_RETURN_CACHE:
         _, returns, _, _ = load_price_and_returns()

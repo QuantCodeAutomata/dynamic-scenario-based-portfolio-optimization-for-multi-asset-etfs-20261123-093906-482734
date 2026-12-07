@@ -1,34 +1,33 @@
-nohup: ignoring input
-Experiment 2: n_eval=80, full=False
-     method bound objective  target_adj_turnover_ann_pct  implementation_turnover_ann_pct  modeled_cost_ann_pct  mean_gross_exposure_pct  mean_short_exposure_pct
- historical    LO        MV                     3.316781                        42.825771              0.043727                    100.0                      0.0
-conditional    LO        MV                     3.310105                        42.922725              0.043765                    100.0                      0.0
- historical    LO        TV                     3.316566                        42.825222              0.043725                    100.0                      0.0
-conditional    LO        TV                     3.310194                        42.926810              0.043769                    100.0                      0.0
- historical    LO      MC95                     3.333327                        43.253415              0.044114                    100.0                      0.0
-conditional    LO      MC95                     3.333285                        43.269674              0.044136                    100.0                      0.0
- historical    LO      TC95                     3.333324                        43.253403              0.044114                    100.0                      0.0
-conditional    LO      TC95                     3.333280                        43.268125              0.044134                    100.0                      0.0
- historical    LO      MC99                     3.333318                        43.078290              0.043933                    100.0                      0.0
-conditional    LO      MC99                     3.333027                        42.972024              0.043841                    100.0                      0.0
- historical    LO      TC99                     3.333303                        43.076938              0.043932                    100.0                      0.0
-conditional    LO      TC99                     3.333005                        42.969989              0.043839                    100.0                      0.0
- historical    LS        MV                     3.292208                        42.663591              0.043552                    100.0                      0.0
-conditional    LS        MV                     3.318323                        42.985774              0.043828                    100.0                      0.0
- historical    LS        TV                     3.319516                        42.805940              0.043710                    100.0                      0.0
-conditional    LS        TV                     3.310806                        42.957890              0.043801                    100.0                      0.0
- historical    LS      MC95                     3.333330                        43.253429              0.044114                    100.0                      0.0
-conditional    LS      MC95                     3.333301                        43.269793              0.044136                    100.0                      0.0
- historical    LS      TC95                     3.333323                        43.253401              0.044114                    100.0                      0.0
-conditional    LS      TC95                     3.333281                        43.268085              0.044134                    100.0                      0.0
- historical    LS      MC99                     3.333319                        43.078519              0.043934                    100.0                      0.0
-conditional    LS      MC99                     3.333126                        42.979944              0.043849                    100.0                      0.0
- historical    LS      TC99                     3.333303                        43.077344              0.043932                    100.0                      0.0
-conditional    LS      TC99                     3.332956                        42.970115              0.043839                    100.0                      0.0
+Experiment 2: n_eval=946, full=True
+     method bound objective  target_adj_turnover_ann_pct  implementation_turnover_ann_pct  modeled_cost_ann_pct  mean_gross_exposure_pct  mean_short_exposure_pct  cap_breaches
+ historical    LO        MV                     3.332086                        41.456584              0.046154               100.000000                 0.000000             0
+conditional    LO        MV                     3.331551                        41.342977              0.045966               100.000000                 0.000000             0
+ historical    LO        TV                     3.330497                        43.306907              0.048407               100.000000                 0.000000             0
+conditional    LO        TV                     3.332031                        42.172756              0.047101               100.000000                 0.000000             0
+ historical    LO      MC95                     3.333333                        41.513482              0.046238               100.000000                 0.000000             0
+conditional    LO      MC95                     3.333333                        41.458386              0.046101               100.000000                 0.000000             0
+ historical    LO      TC95                     3.333333                        44.714674              0.050416               100.000000                 0.000000             0
+conditional    LO      TC95                     3.333333                        43.281673              0.048563               100.000000                 0.000000             0
+ historical    LO      MC99                     3.333333                        41.635620              0.046409               100.000000                 0.000000             0
+conditional    LO      MC99                     3.333333                        41.430014              0.046064               100.000000                 0.000000             0
+ historical    LO      TC99                     3.333333                        44.772242              0.050482               100.000000                 0.000000             0
+conditional    LO      TC99                     3.333333                        43.286223              0.048568               100.000000                 0.000000             0
+ historical    LS        MV                     3.332327                        43.205614              0.048186               102.781676                 1.390838             0
+conditional    LS        MV                     3.331768                        41.523778              0.046172               100.210905                 0.105452             0
+ historical    LS        TV                     3.330810                        45.475324              0.050889               103.846495                 1.923247             0
+conditional    LS        TV                     3.331949                        42.172387              0.047101               100.000000                 0.000000             0
+ historical    LS      MC95                     3.333333                        42.722837              0.047630               101.824580                 0.912290             0
+conditional    LS      MC95                     3.333333                        41.458386              0.046101               100.000000                 0.000000             0
+ historical    LS      TC95                     3.333333                        46.224287              0.052137               102.957249                 1.478624             0
+conditional    LS      TC95                     3.333333                        43.281673              0.048563               100.000000                 0.000000             0
+ historical    LS      MC99                     3.333333                        42.501530              0.047384               101.401473                 0.700737             0
+conditional    LS      MC99                     3.333333                        41.430014              0.046064               100.000000                 0.000000             0
+ historical    LS      TC99                     3.333333                        46.126108              0.052021               102.880788                 1.440394             0
+conditional    LS      TC99                     3.333333                        43.286223              0.048568               100.000000                 0.000000             0
      method bound  BND_weight_mean  BYLD_weight_mean  bond_total_mean  largest_weight_mean  HHI_mean  gross_exposure_mean_pct  short_exposure_mean_pct
- historical    LO         0.033333          0.033333         0.066667             0.038690  0.033409                    100.0                      0.0
- historical    LS         0.033333          0.033333         0.066667             0.038690  0.033409                    100.0                      0.0
-conditional    LO         0.037034          0.033333         0.070367             0.037034  0.033369                    100.0                      0.0
-conditional    LS         0.037034          0.033333         0.070367             0.037034  0.033369                    100.0                      0.0
+ historical    LO         0.085875          0.033333         0.119209             0.085875  0.038840                100.00000                  0.00000
+ historical    LS         0.086558          0.033333         0.119891             0.086558  0.037876                101.82458                  0.91229
+conditional    LO         0.085648          0.033706         0.119354             0.085648  0.037861                100.00000                  0.00000
+conditional    LS         0.085648          0.033706         0.119354             0.085648  0.037861                100.00000                  0.00000
  mean_target_adj_turnover_ann_pct  mean_implementation_turnover_ann_pct  mean_ls_historical_short_exposure_pct  mean_ls_conditional_short_exposure_pct
-                         3.326096                             43.050259                                    0.0                                     0.0
+                         3.332765                             42.907487                               1.307688                                0.017575

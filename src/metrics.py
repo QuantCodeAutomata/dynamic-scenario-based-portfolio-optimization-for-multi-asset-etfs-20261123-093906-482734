@@ -1,5 +1,5 @@
 """Reward-risk ratios, descriptive moments, tail means, turnover, costs, and
-moving-window risk diagnostics (paper Sections 3-4).
+moving-window risk diagnostics (paper Sections 3 and 4.1-4.8).
 
 All ratios are unannualized daily ratios, computed identically in the
 full-sample performance audit and the paired bootstrap (paper Section 4.1).
@@ -13,9 +13,8 @@ def tail_mean(y: np.ndarray, p: float) -> float:
     """TM_p(y): exact upper-tail average of y including a fractional cutoff
     observation (paper Section 4.1).
 
-    Custom implementation (paper Eq., Section 4.1): the Acerbi-Tasche exact
-    expected-shortfall construction applied to the largest p-fraction of the
-    sample. Order y descending y_[1] >= ... >= y_[n]; let k = p*n, k_floor =
+    The exact expected-shortfall construction applied to the largest
+    p-fraction of the sample. Order y descending y_[1] >= ... >= y_[n]; let k = p*n, k_floor =
     floor(k), and r = k - k_floor the fractional weight of the (k_floor+1)-th
     largest observation. TM_p(y) = (sum_{i=1}^{k_floor} y_[i] + r*y_[k_floor+1]) / k.
     """
@@ -88,8 +87,7 @@ def descriptive_moments(gross_returns: np.ndarray) -> dict:
 
 def max_drawdown(wealth: np.ndarray) -> float:
     """Maximum peak-to-trough drawdown on the cumulative wealth path, in
-    percent (paper Section 3, "maximum drawdown"; computed on the cumulative
-    wealth index since the paper reports wealth paths starting at USD 100)."""
+    percent (paper Section 4.4, Table 6; the wealth paths start at USD 100)."""
     wealth = np.asarray(wealth, dtype=float)
     running_max = np.maximum.accumulate(wealth)
     drawdown = wealth / running_max - 1.0
@@ -97,7 +95,7 @@ def max_drawdown(wealth: np.ndarray) -> float:
 
 
 def annualized_geometric_return(returns: np.ndarray, periods_per_year: int = 252) -> float:
-    """((1+r_1)*...*(1+r_T))^(252/T) - 1 (paper Sections 3-5)."""
+    """((1+r_1)*...*(1+r_T))^(252/T) - 1 (paper Section 4.4, Table 6)."""
     returns = np.asarray(returns, dtype=float)
     t = returns.size
     compounded = np.prod(1.0 + returns)
@@ -111,14 +109,14 @@ def annualized_volatility(returns: np.ndarray, periods_per_year: int = 252) -> f
 
 def loss_var(gross_returns: np.ndarray, p: float = 0.05) -> float:
     """95% loss VaR: empirical 95th percentile of negative returns (paper
-    Section 4), reported as a positive loss magnitude."""
+    Section 4.3), reported as a positive loss magnitude."""
     losses = -np.asarray(gross_returns, dtype=float)
     return float(np.quantile(losses, 1.0 - p))
 
 
 def loss_cvar(gross_returns: np.ndarray, p: float = 0.05) -> float:
     """95% loss CVaR: average upper-tail loss with fractional cutoff (paper
-    Section 4), reported as a positive loss magnitude, using the exact
+    Section 4.3), reported as a positive loss magnitude, using the exact
     tail-mean construction of ``tail_mean``."""
     losses = -np.asarray(gross_returns, dtype=float)
     return tail_mean(losses, p)
@@ -127,7 +125,7 @@ def loss_cvar(gross_returns: np.ndarray, p: float = 0.05) -> float:
 def implementation_turnover(
     weights: pd.DataFrame, realized_returns: pd.DataFrame
 ) -> pd.Series:
-    """Drift-adjusted implementation turnover kappa_t (paper Sections 2, 8-9).
+    """Drift-adjusted implementation turnover kappa_t (paper Eqs. 24-25).
 
     w_tilde_{i,t} = w_{i,t-1}(1+r_{i,t}) / (1 + w_{t-1}'r_t)
     kappa_t = 0.5 * sum_i |w_{i,t} - w_tilde_{i,t}|
@@ -136,8 +134,9 @@ def implementation_turnover(
     formed) and ``realized_returns`` holds r_t realized over [t-1, t], i.e.
     the return earned by the PREVIOUS target w_{t-1} before today's
     rebalance. The first evaluated date has no previous target so its
-    turnover is undefined and is reported as NaN (set to 0 for annualization,
-    per paper Section 3's exclusion of the initial formation cost).
+    turnover is undefined and is reported as NaN (set to 0 in the net-return
+    calculation, per paper Section 3's exclusion of the initial formation
+    cost).
     """
     dates = weights.index
     kappa = pd.Series(index=dates, dtype=float)
@@ -156,7 +155,7 @@ def implementation_turnover(
 
 
 def target_adjustment_turnover(weights: pd.DataFrame) -> pd.Series:
-    """tau_t = 0.5*sum_i|w_{i,t} - w_{i,t-1}| (paper Section 2, Table 5)."""
+    """tau_t = 0.5*sum_i|w_{i,t} - w_{i,t-1}| (paper Eq. 23, Table 5)."""
     diffs = weights.diff().abs().sum(axis=1) * 0.5
     diffs.iloc[0] = np.nan
     return diffs
@@ -167,7 +166,7 @@ def net_returns(
     implementation_turnover_series: pd.Series,
     cost_rate: float,
 ) -> pd.Series:
-    """r_net = (1 - c*kappa_t)(1 + w_t'r_{t+1}) - 1 (paper Sections 2, 9)."""
+    """r_net = (1 - c*kappa_t)(1 + w_t'r_{t+1}) - 1 (paper Eq. 29)."""
     kappa = implementation_turnover_series.fillna(0.0)
     return (1.0 - cost_rate * kappa) * (1.0 + gross_portfolio_returns) - 1.0
 
@@ -177,7 +176,7 @@ def moving_window_diagnostics(
 ) -> pd.DataFrame:
     """252-session overlapping windows: variance, 95% loss VaR/CVaR (on gross
     returns) and the four reward-risk ratios (on excess returns), paper
-    Section 4."""
+    Section 4.3."""
     rows = []
     n = len(gross_returns)
     for end in range(window, n + 1):
@@ -196,7 +195,7 @@ def moving_window_diagnostics(
 
 def herfindahl_index(weights: pd.DataFrame) -> pd.Series:
     """HHI = sum of squared (|position| / gross exposure) terms per date
-    (paper Section 8)."""
+    (paper Section 4.8 and Appendix Table A9)."""
     gross = weights.abs().sum(axis=1)
     normalized = weights.abs().div(gross, axis=0)
     return (normalized ** 2).sum(axis=1)

@@ -1,6 +1,6 @@
 """Paired stationary-bootstrap inference on dynamic-minus-historical
 reward-risk-ratio differences, with Holm and Benjamini-Hochberg multiple
-testing corrections (paper Section 5/Experiment 3).
+testing corrections (paper Section 4.5 and Appendix E).
 
 Library usage: `arch.bootstrap.StationaryBootstrap` implements the Politis
 and Romano (1994) stationary bootstrap; `statsmodels.stats.multitest`
@@ -20,7 +20,7 @@ def ratio_difference(
 ) -> np.ndarray:
     """Delta = Ratio_dynamic - Ratio_historical for the four reward-risk
     ratios, in the fixed order [Sharpe, SS2, Rachev, STAR] (paper Section
-    5)."""
+    4.5)."""
     hist = reward_risk_ratios(historical_excess, tail_p)
     cond = reward_risk_ratios(conditional_excess, tail_p)
     order = ["Sharpe", "SS2", "Rachev", "STAR"]
@@ -35,7 +35,7 @@ def paired_stationary_bootstrap(
     seed: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Resample common dated indices jointly for the paired historical and
-    conditional excess-return series (paper Section 5, step 4) and recompute
+    conditional excess-return series (paper Section 4.5) and recompute
     the four reward-risk-ratio differences on each resample.
 
     Returns (delta_hat, bootstrap_deltas) where ``delta_hat`` has shape (4,)
@@ -57,14 +57,14 @@ def paired_stationary_bootstrap(
 
 def percentile_ci(bootstrap_deltas: np.ndarray, alpha: float = 0.05) -> tuple[np.ndarray, np.ndarray]:
     """95% percentile confidence interval from the bootstrap distribution of
-    Delta* (paper Section 5, step 5)."""
+    Delta* (paper Section 4.5, Table 7)."""
     lower = np.quantile(bootstrap_deltas, alpha / 2.0, axis=0)
     upper = np.quantile(bootstrap_deltas, 1.0 - alpha / 2.0, axis=0)
     return lower, upper
 
 
 def centered_p_value(delta_hat: np.ndarray, bootstrap_deltas: np.ndarray) -> np.ndarray:
-    """Centered two-sided Monte Carlo p-value (paper Section 5, step 6):
+    """Centered two-sided Monte Carlo p-value (paper Eq. A1):
     p_hat = (1 + sum_b 1{|Delta*^(b) - Delta_hat| >= |Delta_hat|}) / (B + 1).
     """
     b = bootstrap_deltas.shape[0]
@@ -76,7 +76,7 @@ def centered_p_value(delta_hat: np.ndarray, bootstrap_deltas: np.ndarray) -> np.
 def adjust_p_values(p_values: np.ndarray, alpha: float = 0.05) -> dict:
     """Holm (1979) family-wise error rate and Benjamini-Hochberg (1995)
     false-discovery-rate adjustments over one family of raw p-values (paper
-    Section 5, step 7)."""
+    Section 4.5 and Appendix E)."""
     holm_reject, holm_p, _, _ = multipletests(p_values, alpha=alpha, method="holm")
     bh_reject, bh_p, _, _ = multipletests(p_values, alpha=alpha, method="fdr_bh")
     return {

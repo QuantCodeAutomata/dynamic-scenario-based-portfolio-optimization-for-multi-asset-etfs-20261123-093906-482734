@@ -1,5 +1,5 @@
 """Experiment 4: Tail Behavior and Pareto Approximation Analysis of Portfolio
-Returns (paper Section 6).
+Returns (paper Section 4.6, Table 8, Figure 9).
 
 Estimates OLS log-survival and Hill tail-index parameters for the positive
 loss and positive gain magnitudes of selected portfolios (Historical/Dynamic

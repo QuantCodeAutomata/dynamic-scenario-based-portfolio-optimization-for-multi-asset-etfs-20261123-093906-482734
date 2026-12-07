@@ -1,10 +1,11 @@
 """Experiment 2: Portfolio Turnover, Implementation, and Transaction Cost
-Analysis (paper Sections 2, 8-9).
+Analysis (paper Sections 4.4, 4.7 and 4.8).
 
 Separates the constrained target-adjustment turnover from the unconstrained,
-drift-adjusted implementation turnover for all 24 baseline portfolios,
-reports exposure and concentration measures, and compares gross vs.
-transaction-cost-adjusted (net) annualized performance.
+drift-adjusted implementation turnover for all 24 baseline portfolios (Table
+5), reports exposure and concentration measures (Tables 9 and A9), and
+compares gross vs. transaction-cost-adjusted (net) annualized performance
+(Table 6).
 
 Run: python -m exp.exp2 [--full]
 """
@@ -19,7 +20,7 @@ import matplotlib.pyplot as plt
 
 from src.backtest import get_baseline_result, load_price_and_returns
 from src.config import (
-    OBJECTIVES, TRANSACTION_COST_RATE, N_EVAL_PAPER, N_EVAL_RUN,
+    CAP_BREACH_TOL, DELTA_BASELINE, OBJECTIVES, TRANSACTION_COST_RATE, N_EVAL_PAPER, N_EVAL_RUN,
 )
 from src.metrics import (
     target_adjustment_turnover, implementation_turnover, net_returns,
@@ -46,8 +47,8 @@ def turnover_table(result, returns_panel: pd.DataFrame) -> pd.DataFrame:
         tau_ann = tau.dropna().mean() * 252
 
         kappa = implementation_turnover(weights, returns_panel.loc[weights.index])
+        kappa_ann = kappa.dropna().mean() * 252  # mean over T-1 observed transitions, paper Table 5
         kappa_filled = kappa.fillna(0.0)
-        kappa_ann = kappa_filled.mean() * 252
 
         net = net_returns(gross, pd.Series(kappa_filled.to_numpy(), index=gross.index),
                            TRANSACTION_COST_RATE)
@@ -61,6 +62,7 @@ def turnover_table(result, returns_panel: pd.DataFrame) -> pd.DataFrame:
             "modeled_cost_ann_pct": cost_ann,
             "mean_gross_exposure_pct": gross_exposure(weights).mean() * 100,
             "mean_short_exposure_pct": short_exposure(weights).mean() * 100,
+            "cap_breaches": int((tau.dropna() > DELTA_BASELINE + CAP_BREACH_TOL).sum()),
         })
     return pd.DataFrame(rows)
 
@@ -72,8 +74,8 @@ def gross_net_annualized_table(result, returns_panel: pd.DataFrame) -> pd.DataFr
         gross = result.returns[(method, bound, objective)]
         kappa = implementation_turnover(weights, returns_panel.loc[weights.index]).fillna(0.0)
         net = net_returns(gross, pd.Series(kappa.to_numpy(), index=gross.index), TRANSACTION_COST_RATE)
-        wealth_gross = 100.0 * (1.0 + gross).cumprod()
-        wealth_net = 100.0 * (1.0 + net).cumprod()
+        wealth_gross = np.concatenate([[100.0], 100.0 * (1.0 + gross).cumprod().to_numpy()])
+        wealth_net = np.concatenate([[100.0], 100.0 * (1.0 + net).cumprod().to_numpy()])
         rows.append({
             "method": method, "bound": bound, "objective": objective,
             "gross_ann_return_pct": annualized_geometric_return(gross.to_numpy()) * 100,
@@ -82,8 +84,8 @@ def gross_net_annualized_table(result, returns_panel: pd.DataFrame) -> pd.DataFr
             "net_ann_vol_pct": annualized_volatility(net.to_numpy()) * 100,
             "gross_cvar95_daily_pct": loss_cvar(gross.to_numpy()) * 100,
             "net_cvar95_daily_pct": loss_cvar(net.to_numpy()) * 100,
-            "gross_max_drawdown_pct": max_drawdown(wealth_gross.to_numpy()),
-            "net_max_drawdown_pct": max_drawdown(wealth_net.to_numpy()),
+            "gross_max_drawdown_pct": max_drawdown(wealth_gross),
+            "net_max_drawdown_pct": max_drawdown(wealth_net),
         })
     return pd.DataFrame(rows)
 
@@ -142,6 +144,33 @@ def turnover_scatter_plot(turnover_df: pd.DataFrame, path: str) -> None:
     plt.close(fig)
 
 
+def all_concentration_table(result) -> pd.DataFrame:
+    """Direct-bond allocation, concentration, and exposure for all 24 baseline
+    portfolios in percentage units (except HHI), paper Appendix Table A9."""
+    rows = []
+    for method in METHODS:
+        for bound in BOUNDS:
+            for objective in OBJECTIVES:
+                weights = result.weights[(method, bound, objective)]
+                gross = gross_exposure(weights)
+                short = short_exposure(weights)
+                hhi = herfindahl_index(weights)
+                bond_total = weights[["BND", "BYLD"]].sum(axis=1)
+                rows.append({
+                    "method": method,
+                    "bound": bound,
+                    "objective": objective,
+                    "BND_pct": weights["BND"].mean() * 100,
+                    "BYLD_pct": weights["BYLD"].mean() * 100,
+                    "bond_total_pct": bond_total.mean() * 100,
+                    "largest_etf_pct": weights.abs().max(axis=1).mean() * 100,
+                    "HHI": hhi.mean(),
+                    "gross_exposure_pct": gross.mean() * 100,
+                    "short_exposure_pct": short.mean() * 100,
+                })
+    return pd.DataFrame(rows)
+
+
 def main(full: bool = False) -> None:
     n_eval = N_EVAL_PAPER if full else N_EVAL_RUN
     print(f"Experiment 2: n_eval={n_eval}, full={full}")
@@ -158,6 +187,9 @@ def main(full: bool = False) -> None:
     conc = mc95_concentration_table(result)
     conc.to_csv(f"{RESULTS_DIR}/exp2_mc95_concentration.csv", index=False)
     print(conc.to_string(index=False))
+
+    all_conc = all_concentration_table(result)
+    all_conc.to_csv(f"{RESULTS_DIR}/exp2_all_concentration.csv", index=False)
 
     allocation_plot(result, f"{RESULTS_DIR}/exp2_mc95_allocations.png")
     turnover_scatter_plot(turnover, f"{RESULTS_DIR}/exp2_turnover_scatter.png")

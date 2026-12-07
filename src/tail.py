@@ -1,6 +1,6 @@
 """Tail-decay analysis of portfolio loss/gain magnitudes: OLS log-survival
 regression and the Hill estimator, with stationary-bootstrap confidence
-intervals on the OLS tail index (paper Section 6/Experiment 4).
+intervals on the OLS tail index (paper Section 4.6).
 
 Library usage: `arch.bootstrap.StationaryBootstrap` for the Politis-Romano
 resampling used to build the OLS confidence interval; `numpy.polyfit` for the
@@ -14,14 +14,14 @@ from arch.bootstrap import StationaryBootstrap
 
 def tail_sample_size(threshold: float, n_total: int) -> int:
     """k = ceil(threshold * n_total), the number of upper-order statistics
-    entering each fit (paper Section 6: "At the 7% threshold, 67
-    observations enter each fit", ceil(0.07*946)=67)."""
+    entering each fit (paper Section 4.6: at the 7% threshold, 67
+    observations enter each fit, ceil(0.07*946) = 67)."""
     return int(np.ceil(threshold * n_total))
 
 
 def _tail_magnitudes(returns: np.ndarray, side: str) -> np.ndarray:
     """Positive loss magnitudes (side='loss') or positive gain magnitudes
-    (side='gain') drawn from the full return series (paper Section 6, step 2)."""
+    (side='gain') drawn from the full return series (paper Section 4.6)."""
     returns = np.asarray(returns, dtype=float)
     if side == "loss":
         return -returns[returns < 0]
@@ -29,9 +29,9 @@ def _tail_magnitudes(returns: np.ndarray, side: str) -> np.ndarray:
 
 
 def ols_tail_index(magnitudes: np.ndarray, k: int) -> float:
-    """OLS log-survival regression tail index (paper Section 6, step 4).
+    """OLS log-survival regression tail index (paper Section 4.6).
 
-    Custom implementation: order the parent magnitude sample descending,
+    Order the parent magnitude sample descending,
     keep the k largest, assign each the empirical survival probability
     S_i = i / n (n = size of the parent magnitude sample, i = rank from the
     top). Regress log(S_i) on log(magnitude_i) with an intercept; the tail
@@ -50,7 +50,7 @@ def ols_tail_index(magnitudes: np.ndarray, k: int) -> float:
 
 def hill_estimator(magnitudes: np.ndarray, k: int) -> float:
     """Hill (1975) tail-index estimator using the k largest order statistics
-    of the parent magnitude sample (paper Section 6, step 5):
+    of the parent magnitude sample (paper Section 4.6):
     alpha_Hill = k / (sum_{i=1}^{k} log(X_{(n-i+1)}) - k*log(X_{(n-k)})).
     """
     n = magnitudes.size
@@ -63,7 +63,7 @@ def hill_estimator(magnitudes: np.ndarray, k: int) -> float:
 
 def tail_indices(returns: np.ndarray, threshold: float, n_total: int) -> dict:
     """OLS and Hill tail indices for both the loss and gain tails at one
-    threshold (paper Section 6)."""
+    threshold (paper Section 4.6, Table 8)."""
     k = tail_sample_size(threshold, n_total)
     out = {}
     for side in ("loss", "gain"):
@@ -85,7 +85,7 @@ def ols_tail_index_ci(
     seed: int,
 ) -> tuple[float, float]:
     """95% stationary-bootstrap percentile confidence interval for the OLS
-    tail-index estimate (paper Section 6, step 6)."""
+    tail-index estimate (paper Section 4.6, Table 8)."""
     returns = np.asarray(returns, dtype=float)
 
     def _stat(sample: np.ndarray) -> float:

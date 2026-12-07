@@ -1,30 +1,66 @@
-nohup: ignoring input
-Experiment 1: n_eval=80, moving window=40, full=False
-     method bound objective    Sharpe      SS2   Rachev      STAR
- historical    LO        MV -0.015190 0.567523 1.063718 -0.007799
-conditional    LO        MV -0.016638 0.566542 1.059109 -0.008533
- historical    LO        TV -0.015222 0.567492 1.063617 -0.007815
-conditional    LO        TV -0.016632 0.566546 1.059123 -0.008530
- historical    LO      MC95 -0.016354 0.566541 1.058346 -0.008390
-conditional    LO      MC95 -0.016247 0.566957 1.059429 -0.008333
- historical    LO      TC95 -0.016354 0.566541 1.058346 -0.008390
-conditional    LO      TC95 -0.016247 0.566956 1.059429 -0.008333
- historical    LO      MC99 -0.016371 0.566493 1.059307 -0.008399
-conditional    LO      MC99 -0.016051 0.567242 1.059901 -0.008235
- historical    LO      TC99 -0.016370 0.566494 1.059309 -0.008398
-conditional    LO      TC99 -0.016050 0.567243 1.059902 -0.008235
- historical    LS        MV -0.015408 0.567308 1.063174 -0.007909
-conditional    LS        MV -0.016657 0.566498 1.059185 -0.008543
- historical    LS        TV -0.015116 0.567617 1.063764 -0.007761
-conditional    LS        TV -0.016630 0.566538 1.059109 -0.008529
- historical    LS      MC95 -0.016354 0.566541 1.058346 -0.008390
-conditional    LS      MC95 -0.016247 0.566957 1.059429 -0.008333
- historical    LS      TC95 -0.016354 0.566541 1.058346 -0.008390
-conditional    LS      TC95 -0.016247 0.566957 1.059429 -0.008333
- historical    LS      MC99 -0.016371 0.566493 1.059308 -0.008399
-conditional    LS      MC99 -0.016051 0.567242 1.059901 -0.008235
- historical    LS      TC99 -0.016370 0.566494 1.059310 -0.008398
-conditional    LS      TC99 -0.016050 0.567242 1.059901 -0.008235
-        BHP     -         - -0.017645 0.565681 1.059323 -0.009074
+Experiment 1: n_eval=946, moving window=252, full=True
+     method bound objective   Sharpe      SS2   Rachev     STAR
+ historical    LO        MV 0.051547 0.553235 0.939955 0.022962
+conditional    LO        MV 0.050549 0.551585 0.937453 0.022468
+ historical    LO        TV 0.054067 0.551982 0.935351 0.024043
+conditional    LO        TV 0.052434 0.551656 0.938651 0.023426
+ historical    LO      MC95 0.051907 0.553600 0.940827 0.023133
+conditional    LO      MC95 0.050594 0.551214 0.937531 0.022492
+ historical    LO      TC95 0.056559 0.552564 0.931590 0.025257
+conditional    LO      TC95 0.053817 0.551857 0.936578 0.024122
+ historical    LO      MC99 0.052318 0.553790 0.939107 0.023310
+conditional    LO      MC99 0.050510 0.551004 0.937779 0.022457
+ historical    LO      TC99 0.056516 0.552553 0.932443 0.025260
+conditional    LO      TC99 0.053805 0.551862 0.936673 0.024119
+ historical    LS        MV 0.052647 0.554275 0.939824 0.023461
+conditional    LS        MV 0.050618 0.551568 0.936838 0.022489
+ historical    LS        TV 0.054446 0.553573 0.947814 0.024396
+conditional    LS        TV 0.052436 0.551661 0.938634 0.023427
+ historical    LS      MC95 0.052441 0.554043 0.941426 0.023390
+conditional    LS      MC95 0.050594 0.551214 0.937531 0.022492
+ historical    LS      TC95 0.056917 0.553466 0.936685 0.025450
+conditional    LS      TC95 0.053817 0.551857 0.936578 0.024122
+ historical    LS      MC99 0.052386 0.553675 0.941105 0.023366
+conditional    LS      MC99 0.050510 0.551004 0.937779 0.022457
+ historical    LS      TC99 0.056793 0.553504 0.937872 0.025422
+conditional    LS      TC99 0.053805 0.551862 0.936673 0.024119
+        BHP     -         - 0.051540 0.551020 0.933525 0.023149
  n_comparisons  n_historical_higher  share_historical_higher
-            48                   16                 0.333333
+            48                   45                   0.9375
+     method  n_decisions  max_abs_budget_residual  max_bound_violation  max_excess_over_cap  max_abs_return_recomputation_diff
+ historical        11352             5.260399e-08                  0.0         3.884154e-17                       2.081668e-17
+conditional        11352             7.005507e-14                  0.0         5.881797e-18                       1.387779e-17
+                   diagnostic      value
+             n_decision_dates 946.000000
+         kernel_bandwidth_min   0.193778
+         kernel_bandwidth_max   0.268628
+simulated_innovation_mean_min  -0.137773
+simulated_innovation_mean_max   0.023157
+ simulated_innovation_std_min   0.960969
+ simulated_innovation_std_max   1.250192
+               copula_dof_min  12.945471
+            copula_dof_median  15.051976
+               copula_dof_max  17.798769
+                                       portfolio      method bound  gross_ann_return_pct  net_ann_return_pct  gross_ann_vol_pct  sharpe_daily  target_adj_turnover_ann_pct  implementation_turnover_ann_pct  mean_short_exposure_pct  BND_pct  largest_etf_pct
+                     minimum variance (exact QP)  historical    LO             11.471073           11.424919           8.100558      0.051547                     3.332086                        41.456584             0.000000e+00 9.090734         9.090734
+         tangent: iterative Sharpe-ratio routine  historical    LO             11.919778           11.871371           8.200580      0.054067                     3.330497                        43.306907             0.000000e+00 4.822701         6.212434
+                 tangent: exact Sharpe maximizer  historical    LO             12.881301           12.830291           8.828435      0.056709                     3.333333                        45.246707             1.777340e-13 1.516857         6.810323
+tangent: iterative routine from preceding target  historical    LO             12.281489           12.231424           8.301192      0.055924                     3.330937                        44.645703             0.000000e+00 5.062228         7.058923
+                     minimum variance (exact QP)  historical    LS             11.669606           11.621420           8.149041      0.052647                     3.332327                        43.205614             1.390838e+00 9.046781         9.046781
+         tangent: iterative Sharpe-ratio routine  historical    LS             12.048783           11.997894           8.284973      0.054446                     3.330810                        45.475324             1.923247e+00 5.084801         6.214931
+                 tangent: exact Sharpe maximizer  historical    LS             12.932130           12.879331           8.804671      0.057169                     3.333333                        46.813362             1.546486e+00 1.431158         6.807261
+tangent: iterative routine from preceding target  historical    LS             12.339515           12.287297           8.356842      0.055976                     3.331382                        46.542372             1.966429e+00 5.458810         6.482841
+                     minimum variance (exact QP) conditional    LO             11.322462           11.276496           8.093472      0.050549                     3.331551                        41.342977             0.000000e+00 8.754739         8.754739
+         tangent: iterative Sharpe-ratio routine conditional    LO             11.827471           11.780370           8.374132      0.052434                     3.332031                        42.172756             0.000000e+00 4.676760         4.677467
+                 tangent: exact Sharpe maximizer conditional    LO             12.339409           12.290798           8.727917      0.053825                     3.333333                        43.326211             0.000000e+00 3.227667         4.586969
+tangent: iterative routine from preceding target conditional    LO             11.897400           11.850034           8.411893      0.052691                     3.332069                        42.383747             0.000000e+00 4.240436         4.372375
+                     minimum variance (exact QP) conditional    LS             11.335756           11.289584           8.097876      0.050618                     3.331768                        41.523778             1.054523e-01 8.752812         8.752812
+         tangent: iterative Sharpe-ratio routine conditional    LS             11.828000           11.780899           8.374490      0.052436                     3.331949                        42.172387             0.000000e+00 4.671080         4.671789
+                 tangent: exact Sharpe maximizer conditional    LS             12.339409           12.290798           8.727917      0.053825                     3.333333                        43.326211             0.000000e+00 3.227667         4.586969
+tangent: iterative routine from preceding target conditional    LS             11.896729           11.849362           8.411766      0.052687                     3.332051                        42.384335             0.000000e+00 4.241854         4.372530
+                  equal weight, rebalanced daily           -     -             12.100695           12.053987           8.726105      0.052299                     0.000000                        41.718933             0.000000e+00 3.333333         3.333333
+     method bound  n_dates  search_tolerance  return_range_min  return_range_median  return_range_max  n_dates_range_below_tolerance  n_dates_max_return_below_risk_free  variance_reduction_median  variance_reduction_max  variance_level_median
+ historical    LO      946          0.000001      6.342902e-08         1.342931e-07      2.812300e-07                            946                                  58               1.443317e-08            3.987548e-08               0.000036
+ historical    LS      946          0.000001      6.348045e-08         1.292831e-07      2.813002e-07                            946                                  55               1.507579e-08            3.986811e-08               0.000036
+conditional    LO      946          0.000001      5.689272e-08         3.079718e-07      1.240679e-06                            940                                 275               1.145892e-08            1.681063e-07               0.000025
+conditional    LS      946          0.000001      5.697922e-08         3.084104e-07      1.241065e-06                            940                                 276               1.157282e-08            1.681361e-07               0.000025

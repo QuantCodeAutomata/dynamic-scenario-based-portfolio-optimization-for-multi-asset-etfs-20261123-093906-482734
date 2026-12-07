@@ -2,19 +2,23 @@
 real ETF panel loaded once per session through data/data_loader.py."""
 
 import os
+from pathlib import Path
 
+from dotenv import load_dotenv
 import pytest
 
 
 def pytest_configure(config):
     config.addinivalue_line(
-        "markers", "market_data: tests that load a reduced real-data slice via the QuantX Dataloader"
+        "markers", "market_data: tests that load a reduced real-data slice via the QuantX Dataloader / Massive API"
     )
 
 
 @pytest.fixture(scope="session")
 def market_data_available() -> bool:
-    return bool(os.environ.get("DATALOADER_API_KEY")) and bool(os.environ.get("MASSIVE_API_KEY"))
+    root = Path(__file__).resolve().parent.parent
+    load_dotenv(root / ".env")
+    return bool(os.environ.get("MASSIVE_API_KEY"))
 
 
 @pytest.fixture(scope="session")
@@ -22,7 +26,7 @@ def small_price_panel(request, market_data_available):
     """A few instruments of the paper's universe over roughly two years,
     cached across test runs so repeated runs do not re-download it."""
     if not market_data_available:
-        pytest.skip("DATALOADER_API_KEY/MASSIVE_API_KEY not set")
+        pytest.skip("MASSIVE_API_KEY not set")
     cache = request.config.cache
     cached = cache.get("market_data/small_panel", None)
     import pandas as pd

@@ -1,17 +1,17 @@
 """Experiment 6: Sensitivity Analysis - Scenario Count, Random Seed, and
-Estimation Window Length (paper Section 6).
+Estimation Window Length (paper Section 4.9, Appendix Tables A11-A13).
 
 Three descriptive sub-experiments, all holding the baseline target-adjustment
 cap DELTA_BASELINE fixed and comparing annualized geometric returns against a
 baseline setting:
 
-  A. Scenario count S in {5,000 / 150, 10,000 / 300, 20,000 / 600} (paper
-     value / executed value) for the 12 conditional (dynamic) portfolios.
+  A. Scenario count S in {5,000, 10,000, 20,000} for the 12 conditional
+     (dynamic) portfolios.
   B. Simulation random seed in {20261015 (paper baseline), 12345} for the 12
      conditional portfolios.
   C. Estimation window length W in {756, 1008, 1260} for all 24 portfolios,
-     evaluated on a common tail of decision dates shared across window
-     lengths (paper Section 6).
+     evaluated on the 694 out-of-sample dates shared across window lengths
+     (paper Table A13).
 
 Run: python -m exp.exp6 [--full]
 """

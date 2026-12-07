@@ -1,5 +1,5 @@
 """Experiment 3: Paired Bootstrap Inference for Historical vs Conditional
-Portfolio Differences (paper Section 5).
+Portfolio Differences (paper Section 4.5, Table 7, Appendix Tables A2-A8).
 
 For each of the 12 matched constraint-objective portfolios and each of the
 four reward-risk ratios, computes the dynamic-minus-historical difference
@@ -13,13 +13,12 @@ Run: python -m exp.exp3 [--full]
 
 import argparse
 
-import numpy as np
 import pandas as pd
 
 from src.backtest import get_baseline_result
 from src.config import (
-    OBJECTIVES, RACHEV_STAR_TAIL_P, BOOTSTRAP_BLOCK_LENGTHS, BOOTSTRAP_B_PAPER,
-    BOOTSTRAP_B_RUN, BOOTSTRAP_SEED, BOOTSTRAP_ALPHA, N_EVAL_PAPER, N_EVAL_RUN,
+    OBJECTIVES, BOOTSTRAP_BLOCK_LENGTHS, BOOTSTRAP_B_PAPER,
+    BOOTSTRAP_B_RUN, BOOTSTRAP_SEED, BOOTSTRAP_ALPHA,
 )
 from src.bootstrap import (
     paired_stationary_bootstrap, percentile_ci, centered_p_value, adjust_p_values,

@@ -1,0 +1,11 @@
+diagnostic,value
+n_decision_dates,946.0
+kernel_bandwidth_min,0.1937780368354021
+kernel_bandwidth_max,0.2686278510735502
+simulated_innovation_mean_min,-0.13777343924155006
+simulated_innovation_mean_max,0.023157243443183463
+simulated_innovation_std_min,0.9609688546177745
+simulated_innovation_std_max,1.2501919673759485
+copula_dof_min,12.945470750165535
+copula_dof_median,15.051975904992084
+copula_dof_max,17.798769417953014

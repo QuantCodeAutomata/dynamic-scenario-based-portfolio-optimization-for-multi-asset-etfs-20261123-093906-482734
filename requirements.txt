@@ -4,6 +4,7 @@ scipy==1.14.1
 statsmodels==0.14.2
 arch
 cvxpy
+clarabel
 scikit-learn==1.5.1
 matplotlib
 seaborn
